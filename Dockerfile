@@ -1,7 +1,7 @@
 # Dockerfile for binder
 # Reference: https://mybinder.readthedocs.io/en/latest/tutorials/dockerfile.html
 
-FROM ghcr.io/sagemath/sage-binder-env:10.10
+FROM ghcr.io/sagemath/sage-binder-env:10.7
 
 USER root
 
@@ -13,6 +13,7 @@ ENV NB_UID=${NB_UID}
 ENV HOME=/home/${NB_USER}
 ENV PATH="/home/sage/sage:/home/sage/sage/local/bin:/home/sage/sage/venv/bin:$PATH"
 
+USER root
 RUN if id -u ${NB_UID} >/dev/null 2>&1; then \
         EXISTING_USER=$(id -nu ${NB_UID}); \
         EXISTING_GROUP=$(id -gn ${NB_UID}); \
