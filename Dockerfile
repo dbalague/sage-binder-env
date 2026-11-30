@@ -35,7 +35,7 @@ RUN if id -u ${NB_UID} >/dev/null 2>&1; then \
 COPY --chown=${NB_USER}:${NB_USER} notebooks/* ${HOME}/
 
 # Switch to the user
-#USER ${NB_USER}
+USER ${NB_USER}
 
 RUN mkdir -p $(/sage/sage -sh -c 'jupyter --data-dir')/kernels && \
     ln -sf $(/sage/sage -sh -c 'echo $SAGE_VENV')/share/jupyter/kernels/sagemath $(/sage/sage -sh -c 'jupyter --data-dir')/kernels/sagemath
