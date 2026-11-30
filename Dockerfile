@@ -40,6 +40,8 @@ USER ${NB_USER}
 RUN mkdir -p $(/sage/sage -sh -c 'jupyter --data-dir')/kernels && \
     ln -sf $(/sage/sage -sh -c 'echo $SAGE_VENV')/share/jupyter/kernels/sagemath $(/sage/sage -sh -c 'jupyter --data-dir')/kernels/sagemath
 
+RUN /sage/sage -pip install ipympl jupyterlab-myst
+
 # Start in the home directory of the user
 WORKDIR ${HOME}
 
