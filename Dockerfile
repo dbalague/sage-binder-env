@@ -10,10 +10,11 @@ ARG NB_USER=user
 ARG NB_UID=1000
 ENV NB_USER=${NB_USER}
 ENV NB_UID=${NB_UID}
+ENV NB_GID=100
 ENV HOME=/home/${NB_USER}
 ENV PATH="/home/sage/sage:/home/sage/sage/local/bin:/home/sage/sage/venv/bin:$PATH"
 
-USER root
+# Create the user
 RUN if id -u ${NB_UID} >/dev/null 2>&1; then \
         EXISTING_USER=$(id -nu ${NB_UID}); \
         EXISTING_GROUP=$(id -gn ${NB_UID}); \
@@ -34,10 +35,10 @@ RUN if id -u ${NB_UID} >/dev/null 2>&1; then \
 COPY --chown=${NB_USER}:${NB_USER} notebooks/* ${HOME}/
 
 # Switch to the user
-USER ${NB_USER}
+#USER ${NB_USER}
 
-RUN mkdir -p $(/usr/bin/sage -sh -c 'jupyter --data-dir')/kernels && \
-    ln -sf $(/usr/bin/sage -sh -c 'echo $SAGE_VENV')/share/jupyter/kernels/sagemath $(/usr/bin/sage -sh -c 'jupyter --data-dir')/kernels/sagemath
+RUN mkdir -p $(/sage/sage -sh -c 'jupyter --data-dir')/kernels && \
+    ln -sf $(/sage/sage -sh -c 'echo $SAGE_VENV')/share/jupyter/kernels/sagemath $(/sage/sage -sh -c 'jupyter --data-dir')/kernels/sagemath
 
 # Start in the home directory of the user
 WORKDIR ${HOME}
